@@ -52,6 +52,19 @@ function App() {
       ]
     },
     {
+      company: "Clifford Chance",
+      role: "Cyber Security Intern",
+      location: "United Kingdom",
+      dates: "Oct 2025",
+      highlights: [
+        "Completed simulated legal advisory matters involving data breaches, regulatory investigations, cybersecurity, and damages claims.",
+        "Conducted legal risk assessments following data breach scenarios, identifying compliance gaps and potential liability exposure.",
+        "Analysed ICO dawn raid procedures and regulatory enforcement requirements.",
+        "Drafted structured responses to data-related damages claims, strengthening legal research, drafting, and client advisory skills.",
+        "Applied data protection and cybersecurity law principles to assess regulatory and commercial risks."
+      ]
+    },
+    {
       company: "Zee Entertainment Enterprises Limited",
       role: "Legal Intern",
       location: "",
@@ -101,6 +114,97 @@ function App() {
         "Conducted legal research, drafted pleadings, and contributed to intellectual property rights enforcement across 30+ intellectual property disputes involving copyright infringement and trademark protection, with claims exceeding ₹200M.",
         "Reviewed and drafted 25+ commercial contracts, licensing agreements, and content distribution agreements involving transactions valued at ₹150M+, strengthening contractual compliance and risk assessment.",
         "Prepared 40+ legal notices, pleadings, and advisory documents while managing 300+ case files, tracking litigation deadlines, and coordinating legal documentation for 50+ clients and stakeholders."
+      ]
+    },
+    {
+      company: "The Amikus Qriae",
+      role: "Legal Trainee",
+      location: "Hybrid",
+      dates: "Apr 2023 – May 2023",
+      highlights: [
+        "Conducted legal research on 10+ legal issues, analysing statutes and case law to support structured legal analysis and drafting exercises.",
+        "Drafted 5+ legal documents and judgment drafts, strengthening skills in legal drafting, argument formulation, and procedural reasoning.",
+        "Produced 3+ research papers and analytical reports, demonstrating strong legal research, citation, and critical thinking abilities.",
+        "Solved multiple practical legal problem scenarios, applying doctrinal principles to simulated case-based legal questions.",
+        "Gained exposure to legal research and drafting processes, developing proficiency in professional legal documentation and analytical writing."
+      ]
+    },
+    {
+      company: "Advocate Rohit Ranjan",
+      role: "Legal Trainee",
+      location: "Ranchi, Jharkhand, India · On-site",
+      dates: "Jul 2022 – Aug 2022",
+      highlights: [
+        "Conducted legal research on 10+ criminal law matters, analysing statutory provisions and precedents to support case preparation.",
+        "Drafted 8+ structured case briefs and summaries, improving documentation accuracy and assisting in litigation strategy development.",
+        "Assisted in reviewing 5+ client case files, organising legal documents and evidence to support courtroom readiness.",
+        "Observed and analysed multiple court proceedings, developing practical understanding of criminal procedure and advocacy techniques.",
+        "Supported the advocate in legal drafting and documentation tasks, ensuring clarity, accuracy, and adherence to procedural requirements."
+      ]
+    },
+    {
+      company: "Supreme Court of India (Advocate Wajahat Ansari)",
+      role: "Legal Intern",
+      location: "Delhi, India · Hybrid",
+      dates: "Jul 2021",
+      highlights: [
+        "Analysed 15+ case files, statutes, and Supreme Court judgments, strengthening legal research and case law interpretation skills in constitutional and civil matters.",
+        "Participated in 10+ legal discussions, lectures, and webinars on litigation strategy and judicial reasoning, gaining exposure to real Supreme Court practice.",
+        "Drafted and reviewed 8–10 legal documents and research notes, improving legal drafting accuracy and understanding of procedural documentation.",
+        "Conducted comparative legal research on multiple case laws, supporting legal arguments and enhancing analytical interpretation of judicial precedents.",
+        "Translated and summarised 5+ legal documents and case materials, improving accessibility of legal information and strengthening documentation skills."
+      ]
+    },
+    {
+      company: "Patna High Court (Rajpati and Associates)",
+      role: "Legal Trainee",
+      location: "Patna, Bihar, India · Hybrid",
+      dates: "Jul 2021",
+      highlights: [
+        "Drafted 8+ legal documents, including bail petitions, writs, legal notices, and compromise petitions, strengthening litigation drafting and procedural accuracy.",
+        "Conducted 10+ legal research tasks on recent case law and statutory provisions, supporting preparation for pleadings and court submissions.",
+        "Analysed 15+ legal documents including FIRs, judgments, and court orders, developing strong case analysis and legal interpretation skills.",
+        "Participated in 5+ group discussions on recent judicial decisions, contributing legal insights and enhancing case law understanding.",
+        "Assisted in litigation support activities involving matrimonial and criminal matters, improving knowledge of trial procedures and pleading strategy."
+      ]
+    },
+    {
+      company: "CSA Advisor",
+      role: "Social Media Marketing Executive",
+      location: "Delhi, India · Hybrid",
+      dates: "Jun 2021",
+      highlights: [
+        "Managed and scheduled 25+ social media posts across digital platforms, improving online engagement and brand visibility during this period.",
+        "Conducted market research on 10+ competitors and industry trends, supporting strategic content planning and digital outreach initiatives.",
+        "Assisted in creating 15+ marketing creatives and captions, strengthening brand communication and audience interaction.",
+        "Analysed weekly engagement metrics and campaign performance, contributing insights that improved content reach and consistency.",
+        "Collaborated with the marketing team to support client outreach and promotional campaigns, enhancing digital marketing execution."
+      ]
+    },
+    {
+      company: "Supreme Court of India (Adv. Dr. Abhishek Atrey)",
+      role: "Legal Trainee",
+      location: "Delhi, India",
+      dates: "Jun 2021",
+      highlights: [
+        "Analysed 15+ Supreme Court matters across multiple benches, strengthening understanding of jurisdiction, court procedure, and litigation strategy.",
+        "Observed and documented 20+ hearings in virtual benches of the Supreme Court of India, developing practical insights into courtroom advocacy and argument structure.",
+        "Researched and summarised 10+ landmark Supreme Court judgments, preparing structured case notes to support legal analysis and case preparation.",
+        "Assisted in reviewing 8+ pleadings, including Special Leave Petitions (SLPs), review petitions, curative petitions, and counter affidavits.",
+        "Supported preparation of 5+ draft pleadings, including SLPs, writ petitions, and counter affidavits, through detailed legal and factual research."
+      ]
+    },
+    {
+      company: "Jharkhand State Legal Services Authority",
+      role: "Legal Trainee",
+      location: "Ranchi, Jharkhand, India · On-site",
+      dates: "Jun 2021",
+      highlights: [
+        "Supported day-to-day operations at Jharkhand State Legal Services Authority (JHALSA), assisting in 5+ legal aid programmes and administrative activities to promote access to justice.",
+        "Attended 8+ mediation sessions at the legal services mediation centre, observing dispute resolution processes and alternative dispute settlement mechanisms.",
+        "Prepared 6–8 structured mediation briefs and case notes, summarising facts, arguments, and outcomes to support documentation and case understanding.",
+        "Assisted in organising 4+ legal awareness and outreach initiatives, contributing to community legal literacy and access to public legal services.",
+        "Conducted preliminary legal research and documentation on 3–5 matters, strengthening analytical, reporting, and case preparation skills."
       ]
     }
   ];
