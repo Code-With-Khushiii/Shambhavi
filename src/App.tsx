@@ -1,28 +1,19 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ClipboardList, ShieldCheck, FlaskConical, Microscope, Monitor, MessageSquare, Mail, Phone, MapPin, Menu, Linkedin, ExternalLink, X } from 'lucide-react';
-
-const navItems = [
-  { id: 'hero', label: 'Home' },
-  { id: 'summary', label: 'Summary' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'papers', label: 'Publications' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' }
-];
+import { ChevronDown, Clapperboard, Briefcase, Scale, FolderKanban, Monitor, Gavel, Mail, Phone, Menu, Linkedin, ExternalLink, X } from 'lucide-react';
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isVisible, setIsVisible] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   useEffect(() => {
     setIsVisible(true);
 
     const handleScroll = () => {
+      const sections = ['hero', 'summary', 'experience', ...(projects.length > 0 ? ['projects'] : []), 'skills', 'education', ...(papers.length > 0 ? ['papers'] : []), ...(certifications.length > 0 ? ['certifications'] : []), 'contact'];
       const scrollPosition = window.scrollY + 100;
 
-      for (const { id: section } of navItems) {
+      for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
           const offsetTop = element.offsetTop;
@@ -47,122 +38,232 @@ function App() {
     }
   };
 
-  const summary = "Doctor of Pharmacy and MSc graduate of the School of Biotechnology, Dublin City University, with clinical, laboratory and computational training and a record of ten peer-reviewed publications. Formally trained in ICH-GCP, clinical trial design and documentation, pharmacovigilance and biostatistics; twelve months of full-time hospital experience including adverse drug reaction reporting, medication review and patient counselling; assessed laboratory practicals in microbiology, pharmaceutical analysis and formulation; and independent experience building and running data pipelines on Linux and high-performance computing. Open to roles in clinical research, pharmacovigilance, laboratory and quality science, and medical information across Ireland.";
+  const summary = "Legal professional with 3+ years of experience in legal research, contract drafting, intellectual property, media and entertainment law, corporate and commercial law, and regulatory compliance. Drafted 350+ case briefs and legal advisory notes, supported 30+ copyright and trademark matters involving claims exceeding ₹200M, and reviewed commercial, licensing, and content distribution agreements. Holds an LLM in Emerging Technology and the Law, with expertise in data privacy, technology law, dispute resolution, legal documentation, and media rights management.";
 
   const experience = [
     {
-      company: "Dublin City University (DCU) - School of Biotechnology",
-      role: "MSc Research Student - Genomics & Bioinformatics",
-      location: "Dublin, Ireland",
-      dates: "2026",
-      highlights: [
-        "Designed and executed a complete analytical workflow for 1,040 bacterial genomes, from data acquisition through quality control, assembly, typing and statistical interpretation - built and troubleshot independently on the Linux command line using high-performance computing.",
-        "Applied defined quality-control criteria to accept or reject each sample, excluding 22 of 1,062 datasets against species-specific thresholds; interpreted and visualised results in R.",
-        "Characterised antimicrobial resistance across bacterial lineages and wrote the full scientific report, with methods reproducible by a third party."
-      ]
-    },
-    {
-      company: "Gandhi Government Hospital",
-      role: "Clinical Research Student",
+      company: "Permanent Mission of Greece to the United Nations",
+      role: "Legal Intern",
       location: "",
-      dates: "2024 – 2025",
+      dates: "Jun 2026",
       highlights: [
-        "Six-month prospective observational study of 120 inpatients: protocol design, ethics committee approval, structured data collection, statistical analysis (chi-square, paired comparisons) and manuscript preparation. Published in the International Journal of Basic & Clinical Pharmacology, 2025."
+        "Researched international law, multilateral treaties, human rights, and technology policy; prepared legal briefing notes and analytical reports for senior diplomatic officials.",
+        "Analysed UN General Assembly, Human Rights Council, and UNECE proceedings, delivering reports on regulatory developments, international legal frameworks, and policy discussions."
       ]
     },
     {
-      company: "Be Independent Home Care",
-      role: "Healthcare Assistant (Part-time)",
-      location: "Dublin, Ireland",
-      dates: "Dec 2025 – Present",
+      company: "Clifford Chance",
+      role: "Cyber Security Intern",
+      location: "United Kingdom",
+      dates: "Oct 2025",
       highlights: [
-        "Deliver person-centred healthcare services in accordance with individual care plans, maintaining accurate clinical documentation and adherence to established care protocols.",
-        "Monitor and document changes in patient conditions, escalating clinical observations to nursing teams to support patient safety and continuity of care."
+        "Completed simulated legal advisory matters involving data breaches, regulatory investigations, cybersecurity, and damages claims.",
+        "Conducted legal risk assessments following data breach scenarios, identifying compliance gaps and potential liability exposure.",
+        "Analysed ICO dawn raid procedures and regulatory enforcement requirements.",
+        "Drafted structured responses to data-related damages claims, strengthening legal research, drafting, and client advisory skills.",
+        "Applied data protection and cybersecurity law principles to assess regulatory and commercial risks."
       ]
     },
     {
-      company: "Gandhi Government Hospital",
-      role: "PharmD Intern",
-      location: "Secunderabad, India",
-      dates: "2024 – 2025",
+      company: "Zee Entertainment Enterprises Limited",
+      role: "Legal Intern",
+      location: "",
+      dates: "Mar 2025 – Apr 2025",
       highlights: [
-        "Delivered clinical pharmacy services across 4 specialised departments during a 12-month hospital internship, encompassing General Medicine, Paediatrics, General Surgery and Psychiatry.",
-        "Identified, assessed and reported adverse drug reactions (ADRs), contributing to pharmacovigilance, adverse event documentation, drug safety monitoring and medication risk assessment.",
-        "Evaluated prescriptions and medication charts during daily clinical ward rounds, assessing therapeutic appropriateness, medication safety and potential drug-related concerns.",
-        "Resolved medical information queries and provided medication counselling, reinforcing rational drug use, therapeutic awareness and patient understanding of prescribed treatments.",
-        "Documented clinical cases, medication histories and therapeutic observations while supporting inpatient and outpatient pharmaceutical dispensing and clinical pharmacy operations."
+        "Drafted and reviewed 50+ legal documents, including cease-and-desist notices, demand notices, and contractual correspondence, strengthening legal compliance and dispute management.",
+        "Formulated 100+ responses to external legal communications and audit observations, addressing regulatory requirements, contractual obligations, and compliance risks.",
+        "Drafted 20 settlement deeds and Memorandums of Understanding (MoUs) supporting dispute resolution in matters valued at ₹100M+, alongside copyright, media rights, and content licensing agreements.",
+        "Assessed 30+ third-party relationships for contractual liability, data privacy, and regulatory risks; maintained contract and litigation trackers covering 120+ matters."
+      ]
+    },
+    {
+      company: "Tata Steel Utilities and Infrastructure Limited",
+      role: "Legal Intern",
+      location: "",
+      dates: "Jan 2025 – Feb 2025",
+      highlights: [
+        "Developed 10+ case briefs, legal memoranda, and compliance reports across litigation, commercial contracts, and arbitration, contributing to legal research and dispute resolution.",
+        "Researched the Trade Marks Act, Copyright Act, and Digital Personal Data Protection (DPDP) framework, contributing to intellectual property, data protection, and regulatory compliance assessments."
+      ]
+    },
+    {
+      company: "Tata Steel Limited",
+      role: "Legal Intern",
+      location: "",
+      dates: "Jul 2024 – Aug 2024",
+      highlights: [
+        "Drafted 4 legal memoranda covering trademark, copyright, criminal, and regulatory law; evaluated 5 client contracts and assisted in negotiating and drafting 3 commercial agreements."
+      ]
+    },
+    {
+      company: "Tata Motors Limited",
+      role: "Legal Intern",
+      location: "",
+      dates: "Jul 2023 – Aug 2023",
+      highlights: [
+        "Drafted 50 contractual boilerplate templates, analysed 5 commercial agreements, and contributed to 3 mergers and acquisitions (M&A) matters, strengthening transaction documentation and contractual risk assessment."
+      ]
+    },
+    {
+      company: "Advocate Mukesh Kumar",
+      role: "Legal Assistant",
+      location: "",
+      dates: "Jul 2020 – Jun 2023",
+      highlights: [
+        "Drafted 350+ case briefs, legal research reports, and advisory notes across intellectual property, media, energy, and commercial law, supporting litigation strategy and legal decision-making.",
+        "Conducted legal research, drafted pleadings, and contributed to intellectual property rights enforcement across 30+ intellectual property disputes involving copyright infringement and trademark protection, with claims exceeding ₹200M.",
+        "Reviewed and drafted 25+ commercial contracts, licensing agreements, and content distribution agreements involving transactions valued at ₹150M+, strengthening contractual compliance and risk assessment.",
+        "Prepared 40+ legal notices, pleadings, and advisory documents while managing 300+ case files, tracking litigation deadlines, and coordinating legal documentation for 50+ clients and stakeholders."
+      ]
+    },
+    {
+      company: "The Amikus Qriae",
+      role: "Legal Trainee",
+      location: "Hybrid",
+      dates: "Apr 2023 – May 2023",
+      highlights: [
+        "Conducted legal research on 10+ legal issues, analysing statutes and case law to support structured legal analysis and drafting exercises.",
+        "Drafted 5+ legal documents and judgment drafts, strengthening skills in legal drafting, argument formulation, and procedural reasoning.",
+        "Produced 3+ research papers and analytical reports, demonstrating strong legal research, citation, and critical thinking abilities.",
+        "Solved multiple practical legal problem scenarios, applying doctrinal principles to simulated case-based legal questions.",
+        "Gained exposure to legal research and drafting processes, developing proficiency in professional legal documentation and analytical writing."
+      ]
+    },
+    {
+      company: "Advocate Rohit Ranjan",
+      role: "Legal Trainee",
+      location: "Ranchi, Jharkhand, India · On-site",
+      dates: "Jul 2022 – Aug 2022",
+      highlights: [
+        "Conducted legal research on 10+ criminal law matters, analysing statutory provisions and precedents to support case preparation.",
+        "Drafted 8+ structured case briefs and summaries, improving documentation accuracy and assisting in litigation strategy development.",
+        "Assisted in reviewing 5+ client case files, organising legal documents and evidence to support courtroom readiness.",
+        "Observed and analysed multiple court proceedings, developing practical understanding of criminal procedure and advocacy techniques.",
+        "Supported the advocate in legal drafting and documentation tasks, ensuring clarity, accuracy, and adherence to procedural requirements."
+      ]
+    },
+    {
+      company: "Supreme Court of India (Advocate Wajahat Ansari)",
+      role: "Legal Intern",
+      location: "Delhi, India · Hybrid",
+      dates: "Jul 2021",
+      highlights: [
+        "Analysed 15+ case files, statutes, and Supreme Court judgments, strengthening legal research and case law interpretation skills in constitutional and civil matters.",
+        "Participated in 10+ legal discussions, lectures, and webinars on litigation strategy and judicial reasoning, gaining exposure to real Supreme Court practice.",
+        "Drafted and reviewed 8–10 legal documents and research notes, improving legal drafting accuracy and understanding of procedural documentation.",
+        "Conducted comparative legal research on multiple case laws, supporting legal arguments and enhancing analytical interpretation of judicial precedents.",
+        "Translated and summarised 5+ legal documents and case materials, improving accessibility of legal information and strengthening documentation skills."
+      ]
+    },
+    {
+      company: "Patna High Court (Rajpati and Associates)",
+      role: "Legal Trainee",
+      location: "Patna, Bihar, India · Hybrid",
+      dates: "Jul 2021",
+      highlights: [
+        "Drafted 8+ legal documents, including bail petitions, writs, legal notices, and compromise petitions, strengthening litigation drafting and procedural accuracy.",
+        "Conducted 10+ legal research tasks on recent case law and statutory provisions, supporting preparation for pleadings and court submissions.",
+        "Analysed 15+ legal documents including FIRs, judgments, and court orders, developing strong case analysis and legal interpretation skills.",
+        "Participated in 5+ group discussions on recent judicial decisions, contributing legal insights and enhancing case law understanding.",
+        "Assisted in litigation support activities involving matrimonial and criminal matters, improving knowledge of trial procedures and pleading strategy."
+      ]
+    },
+    {
+      company: "CSA Advisor",
+      role: "Social Media Marketing Executive",
+      location: "Delhi, India · Hybrid",
+      dates: "Jun 2021",
+      highlights: [
+        "Managed and scheduled 25+ social media posts across digital platforms, improving online engagement and brand visibility during this period.",
+        "Conducted market research on 10+ competitors and industry trends, supporting strategic content planning and digital outreach initiatives.",
+        "Assisted in creating 15+ marketing creatives and captions, strengthening brand communication and audience interaction.",
+        "Analysed weekly engagement metrics and campaign performance, contributing insights that improved content reach and consistency.",
+        "Collaborated with the marketing team to support client outreach and promotional campaigns, enhancing digital marketing execution."
+      ]
+    },
+    {
+      company: "Supreme Court of India (Adv. Dr. Abhishek Atrey)",
+      role: "Legal Trainee",
+      location: "Delhi, India",
+      dates: "Jun 2021",
+      highlights: [
+        "Analysed 15+ Supreme Court matters across multiple benches, strengthening understanding of jurisdiction, court procedure, and litigation strategy.",
+        "Observed and documented 20+ hearings in virtual benches of the Supreme Court of India, developing practical insights into courtroom advocacy and argument structure.",
+        "Researched and summarised 10+ landmark Supreme Court judgments, preparing structured case notes to support legal analysis and case preparation.",
+        "Assisted in reviewing 8+ pleadings, including Special Leave Petitions (SLPs), review petitions, curative petitions, and counter affidavits.",
+        "Supported preparation of 5+ draft pleadings, including SLPs, writ petitions, and counter affidavits, through detailed legal and factual research."
+      ]
+    },
+    {
+      company: "Jharkhand State Legal Services Authority",
+      role: "Legal Trainee",
+      location: "Ranchi, Jharkhand, India · On-site",
+      dates: "Jun 2021",
+      highlights: [
+        "Supported day-to-day operations at Jharkhand State Legal Services Authority (JHALSA), assisting in 5+ legal aid programmes and administrative activities to promote access to justice.",
+        "Attended 8+ mediation sessions at the legal services mediation centre, observing dispute resolution processes and alternative dispute settlement mechanisms.",
+        "Prepared 6–8 structured mediation briefs and case notes, summarising facts, arguments, and outcomes to support documentation and case understanding.",
+        "Assisted in organising 4+ legal awareness and outreach initiatives, contributing to community legal literacy and access to public legal services.",
+        "Conducted preliminary legal research and documentation on 3–5 matters, strengthening analytical, reporting, and case preparation skills."
       ]
     }
   ];
 
+  const projects: {
+    title: string; subtitle: string; category: string; introduction: string; problem: string;
+    objective: string; methodology: string[]; results: string[]; conclusion: string;
+  }[] = [];
+
   const skillCategories = [
     {
-      icon: ClipboardList,
-      title: 'Clinical Research',
-      skills: ['ICH-GCP Principles', 'Phases of Clinical Trials', 'Study Documentation (Protocol, CRF, Informed Consent)', 'IRB/IEC Composition & Procedures', 'Informed Consent Process', 'Safety Monitoring', 'Clinical Data Management']
+      icon: Clapperboard,
+      title: 'Media, IP & Technology Law',
+      skills: ['Media & Entertainment Law', 'Intellectual Property Law (IPR)', 'Copyright & Trademark Law', 'Technology Law', 'Data Privacy & Protection', 'Media Rights Management', 'Licensing & Content Distribution Agreements']
     },
     {
-      icon: ShieldCheck,
-      title: 'Pharmacovigilance & Clinical Practice',
-      skills: ['ADR Detection, Assessment & Reporting', 'Medication Chart & Prescription Review', 'Drug Information Queries', 'Patient Counselling', 'Case Documentation & Presentation']
+      icon: Briefcase,
+      title: 'Corporate & Commercial',
+      skills: ['Corporate & Commercial Law', 'Contract Drafting & Review', 'Commercial Agreements', 'Contract Negotiation', 'Due Diligence', 'Memorandums of Understanding (MoUs)', 'Settlement Agreements']
     },
     {
-      icon: FlaskConical,
-      title: 'Laboratory (Assessed Practicals)',
-      skills: ['Aseptic Technique', 'Media Preparation & Sterilisation', 'Pure-Culture Isolation & Enumeration', 'Biochemical Identification', 'Sterility Testing', 'Minimum Inhibitory Concentration Determination', 'Microbiological Assay of Antibiotics', 'Formulation of Dosage Forms']
+      icon: Scale,
+      title: 'Litigation & Compliance',
+      skills: ['Legal Research & Drafting', 'Litigation Support', 'Dispute Resolution', 'Arbitration', 'Regulatory Compliance', 'Legal Risk Assessment', 'Legal Notices & Pleadings', 'Cease-and-Desist Notices']
     },
     {
-      icon: Microscope,
-      title: 'Analytical',
-      skills: ['UV-Visible & IR Spectroscopy', 'Fluorimetry', 'Colourimetry', 'Chromatography (TLC, Paper, HPLC)', 'Flame Photometry', 'Potentiometric & Conductometric Titration']
+      icon: FolderKanban,
+      title: 'Legal Operations',
+      skills: ['Legal Operations', 'Case Management', 'Stakeholder Coordination', 'Contract Tracking', 'Document Management Systems', 'Electronic Legal File Management', 'Legal Document Preparation', 'Electronic Signature Platforms']
     },
     {
       icon: Monitor,
-      title: 'Data & Computing',
-      skills: ['Bash / Linux Command Line', 'High-Performance Computing', 'R', 'Applied Biostatistics (Chi-square, Paired t-tests)', 'Descriptive & Inferential Analysis', 'Large-Dataset Handling', 'Microsoft Excel, Word & PowerPoint']
-    },
-    {
-      icon: MessageSquare,
-      title: 'Communication',
-      skills: ['Scientific Writing & Reporting', 'Technical Presentation', 'Multidisciplinary Teamwork', 'English (Fluent)', 'Telugu (Native)', 'Hindi (Fluent)']
+      title: 'Software & Tools',
+      skills: ['Microsoft Excel', 'Microsoft Word', 'Microsoft PowerPoint', 'Microsoft Outlook', 'Microsoft Teams']
     }
   ];
 
   const education = [
     {
-      school: "Dublin City University, School of Biotechnology",
-      degree: "Master of Science (MSc) in Diagnostics and Precision Medicine",
-      location: "Dublin, Ireland",
-      dates: "2026",
-      details: "Relevant Coursework: Molecular Diagnostics, Translational Bioinformatics, Precision Medicine, Recombinant DNA Technology, Applied Immunology, Biomedical Diagnostics, Applied Biostatistics"
+      school: "Newcastle University",
+      degree: "Master of Laws (LLM) in Emerging Technology and the Law",
+      location: "United Kingdom",
+      dates: "Sep 2025 – Sep 2026",
+      details: ""
     },
     {
-      school: "CMR College of Pharmacy",
-      degree: "Doctor of Pharmacy (PharmD)",
-      location: "Hyderabad, India",
-      dates: "2019 – 2025",
-      details: "Relevant Coursework: Clinical Research, Pharmacology, Pharmacotherapeutics, Pharmaceutical Microbiology, Pharmaceutical Analysis, Clinical Toxicology, Pharmacoepidemiology, Pharmacokinetics"
+      school: "Amity University",
+      degree: "Bachelor of Laws (LLB)",
+      location: "India",
+      dates: "Jun 2020 – Jun 2025",
+      details: ""
     }
   ];
+  const papers: { title: string; publication: string; year: string; link: string }[] = [];
 
-  const team = "Vankodoth S, Boddu S, Gadila S, Mekala SC, Rama Rao T";
-  const papers: { title: string; authors: string; publication: string; link: string }[] = [
-    { title: "Assessing the electrolyte imbalances, predisposing factors and their impact on sleep quality in chronic kidney disease patients: a hospital-based study", authors: "Vankodoth S, Dhomakonda B, Mekala SC, Gadila S, Boddu S, Rama Rao T", publication: "Int J Basic Clin Pharmacol. 2025;14(4):537-543", link: "https://doi.org/10.18203/2319-2003.ijbcp20251839" },
-    { title: "Advances in therapeutic strategies for cervical cancer", authors: "", publication: "Accepted for publication in a Scopus-indexed journal (in press), 2026", link: "" },
-    { title: "Understanding and managing the complications of chronic kidney disease: a comprehensive review", authors: "Vankodoth S, Dhomakonda B, Mekala SC, Gadila S, Boddu S, Rama Rao T", publication: "Int J Sci Res Arch. 2025;15(3):688-699", link: "https://doi.org/10.30574/ijsra.2025.15.3.1451" },
-    { title: "A review on types and treatment strategies of severe combined immunodeficiency", authors: "Dhomakonda B, Vankodoth S, Boddu S, Gadila S, Mekala SC, Rama Rao T", publication: "J Drug Deliv Ther. 2025;15(3):161-167", link: "" },
-    { title: "A case report on acute disseminated encephalomyelitis in adult", authors: "Dhomakonda B, Boddu S, Gadila S, Mekala SC", publication: "Indian J Case Rep. 2025;11(3):133-135", link: "" },
-    { title: "Blue baby syndrome", authors: team, publication: "Int J Pharm Pharm Res. 2025;31(3):418-424", link: "" },
-    { title: "Anti-synthetase syndrome (PL-7 positive) presenting with necrotizing inflammatory myositis and right-sided pneumonia: a diagnostic challenge", authors: "Vankodoth S, Gadila S, Mekala SC, Boddu S, Rama Rao T", publication: "Int J Innov Sci Res Technol. 2025;10(5):2813-2816", link: "https://doi.org/10.38124/ijisrt/25may865" },
-    { title: "Overlapping autoimmune diseases: systemic lupus erythematosus with secondary Sjögren’s syndrome", authors: team, publication: "World J Biol Pharm Health Sci. 2025", link: "" },
-    { title: "Quadriparesis secondary to hypokalemia in tenofovir-induced Fanconi syndrome: a case report", authors: team, publication: "In: Issues on Health Science. ZenToks Books; ISBN 978-81-958975-1-3. Ch. 6", link: "" },
-    { title: "Fournier’s gangrene in a patient with poorly controlled diabetes: a clinical challenge", authors: "Vankodoth S, Boddu S, Mekala SC, Gadila S, Rama Rao T", publication: "Asian J Case Rep Med Health. 2025;8(1):204-210", link: "https://doi.org/10.9734/ajcrmh/2025/v8i1243" }
-  ];
-
-  const certifications = [
-    { title: "Certificate Course in Clinical Oncology", platform: "Medvarsity (Apollo Hospitals) · Four-month programme" },
-    { title: "National Conference on Pharmacy and Pharmaceutical Sciences (NCPPS)", platform: "2022" },
-    { title: "National Conference on Digital Transformation in Healthcare (NCDT)", platform: "2024" }
+  const certifications: { title: string; platform: string; description: string; link: string }[] = [
+    { title: "Cyber Security Job Simulation", platform: "Clifford Chance", description: "", link: "" },
+    { title: "Juvenile Justice & Child Protection Laws Certification", platform: "NUSRL & iProbono", description: "", link: "" },
+    { title: "Innovation & Intellectual Property Rights (IPR) Workshop", platform: "NRDC, Amity University", description: "", link: "" }
   ];
 
   return (
@@ -175,7 +276,17 @@ function App() {
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center justify-center gap-5 lg:gap-8 flex-shrink-0">
-              {navItems.map((item) => (
+              {[
+                { id: 'hero', label: 'Home' },
+                { id: 'summary', label: 'Summary' },
+                { id: 'experience', label: 'Experience' },
+                ...(projects.length > 0 ? [{ id: 'projects', label: 'Projects' }] : []),
+                { id: 'skills', label: 'Skills' },
+                { id: 'education', label: 'Education' },
+                ...(papers.length > 0 ? [{ id: 'papers', label: 'Papers' }] : []),
+                ...(certifications.length > 0 ? [{ id: 'certifications', label: 'Certifications' }] : []),
+                { id: 'contact', label: 'Contact' }
+              ].map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
@@ -203,7 +314,17 @@ function App() {
           {mobileMenuOpen && (
             <div className="md:hidden mt-4 flex flex-col space-y-4 border-t border-brown/20 pt-4">
 
-              {navItems.map((item) => (
+              {[
+                { id: 'hero', label: 'Home' },
+                { id: 'summary', label: 'Summary' },
+                { id: 'experience', label: 'Experience' },
+                ...(projects.length > 0 ? [{ id: 'projects', label: 'Projects' }] : []),
+                { id: 'skills', label: 'Skills' },
+                { id: 'education', label: 'Education' },
+                ...(papers.length > 0 ? [{ id: 'papers', label: 'Papers' }] : []),
+                ...(certifications.length > 0 ? [{ id: 'certifications', label: 'Certifications' }] : []),
+                { id: 'contact', label: 'Contact' }
+              ].map((item) => (
                 <button
                   key={item.id}
                   onClick={() => {
@@ -230,18 +351,18 @@ function App() {
             <div className="mb-12">
               <img
                 src="images/image.png"
-                alt="Sai Charitha Mekala"
+                alt="Shambhavi"
                 className="w-36 h-36 rounded-full mx-auto mb-6 object-cover border-4 border-brown/30 shadow-lg"
               />
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display text-black mb-6 tracking-wide leading-tight break-words">
-              SAI CHARITHA MEKALA
+              SHAMBHAVI
             </h1>
             <div className="text-lg text-brown mb-2 font-light tracking-widest">
-              Clinical Research & Pharmaceutical Sciences Professional · Precision Medicine
+              Legal Assistant · Media & Entertainment Law · Intellectual Property · Corporate & Commercial Law
             </div>
-            <div className="text-sm uppercase tracking-[0.18em] sm:tracking-[0.3em] text-brown/80 mb-4">
-              DUBLIN, IRELAND
+            <div className="text-sm uppercase tracking-[0.18em] sm:tracking-[0.3em] text-brown/80 mb-1">
+              UNITED KINGDOM
             </div>
             <div className="w-24 h-0.5 bg-brown mx-auto mb-10"></div>
             <p className="text-lg text-brown mb-10 max-w-4xl mx-auto leading-relaxed font-light">
@@ -264,9 +385,9 @@ function App() {
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16 text-center">
             {[
-              { label: 'PEER-REVIEWED PUBLICATIONS', value: '10', detail: 'Research, Reviews & Case Reports' },
-              { label: 'BACTERIAL GENOMES ANALYSED', value: '1,040', detail: 'MSc Research at DCU' },
-              { label: 'HOSPITAL INTERNSHIP', value: '12', detail: 'Months Across 4 Departments' }
+              { label: 'CASE BRIEFS & ADVISORY NOTES', value: '350+', detail: 'Drafted Across IP, Media & Commercial Law' },
+              { label: 'IP DISPUTES SUPPORTED', value: '30+', detail: 'Claims Exceeding ₹200M' },
+              { label: 'CASE FILES MANAGED', value: '300+', detail: 'For 50+ Clients & Stakeholders' }
             ].map((stat, index) => (
               <div key={index} className="bg-white p-6 rounded-sm shadow-sm border border-brown/10">
                 <div className="text-xs tracking-widest text-brown/70 mb-2">{stat.label}</div>
@@ -290,25 +411,25 @@ function App() {
           <div className="text-center mb-20">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-8 tracking-wide leading-tight break-words">SUMMARY</h2>
             <p className="text-lg text-brown max-w-3xl mx-auto font-light">
-              A Doctor of Pharmacy with an MSc in Diagnostics and Precision Medicine, combining clinical, laboratory and computational training.
+              Legal professional combining media, intellectual property, and commercial law experience with an LLM in Emerging Technology and the Law.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-10">
             {[
               {
-                icon: ClipboardList,
-                title: 'Clinical Research',
-                detail: 'Trained in ICH-GCP, trial design and biostatistics, with a six-month prospective observational study of 120 inpatients.'
+                icon: Clapperboard,
+                title: 'Media & Intellectual Property',
+                detail: 'Supported 30+ copyright and trademark matters with claims exceeding ₹200M, and drafted media rights and content licensing agreements.'
               },
               {
-                icon: ShieldCheck,
-                title: 'Pharmacovigilance',
-                detail: 'Identified, assessed and reported adverse drug reactions, reviewed medication charts and counselled patients in hospital practice.'
+                icon: Briefcase,
+                title: 'Corporate & Commercial Law',
+                detail: 'Reviewed and drafted 25+ commercial, licensing, and content distribution agreements, with transactions valued at ₹150M+.'
               },
               {
-                icon: FlaskConical,
-                title: 'Laboratory & Data Science',
-                detail: 'Microbiology and analytical practicals, plus independently built genomics pipelines on Linux, high-performance computing and R.'
+                icon: Gavel,
+                title: 'Technology Law & Compliance',
+                detail: 'LLM in Emerging Technology and the Law, with experience in data privacy, the DPDP framework, and regulatory compliance.'
               }
             ].map((card, index) => (
               <div key={index} className="bg-cream p-8 rounded-sm shadow-sm border border-brown/10 text-center">
@@ -330,7 +451,7 @@ function App() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-8 tracking-wide leading-tight break-words">WORK EXPERIENCE</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-8"></div>
             <p className="text-lg text-brown max-w-3xl mx-auto font-light">
-              Research, clinical pharmacy and patient care experience across Ireland and India.
+              Legal internships and assistant roles across media, industrial, and international organisations.
             </p>
           </div>
           <div className="space-y-10">
@@ -359,6 +480,142 @@ function App() {
         </div>
       </section>
 
+      {/* Projects Section */}
+      {projects.length > 0 && (
+      <section id="projects" className="py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-8 tracking-wide leading-tight break-words">PROJECTS</h2>
+            <div className="w-16 h-0.5 bg-brown mx-auto mb-8"></div>
+            <p className="text-lg text-brown max-w-2xl mx-auto font-light">
+              Academic and industry projects in airport operations, general aviation, and aerospace supply chain strategy.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                className="bg-cream p-6 rounded-sm hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+                onClick={() => setSelectedProject(index)}
+              >
+                <div className="mb-3">
+                  <span className="text-xs font-medium text-brown bg-white px-3 py-1 tracking-wide">
+                    {project.category}
+                  </span>
+                </div>
+                <h3 className="text-xl font-display text-black mb-3 tracking-wide leading-tight">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-brown mb-4 font-light">
+                  {project.subtitle}
+                </p>
+                <p className="text-brown leading-relaxed font-light text-sm line-clamp-3">
+                  {project.introduction}
+                </p>
+
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-brown font-light">
+              Interested in detailed methodology or technical documentation?
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="text-black ml-1 font-regular italic"
+              >
+                Reach out for comprehensive project details.
+              </button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      )}
+
+      {/* Project Modal */}
+      {selectedProject !== null && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white max-w-4xl max-h-[90vh] overflow-y-auto rounded-sm">
+            <div className="sticky top-0 bg-white border-b border-brown/20 p-6 flex items-center justify-between">
+              <h2 className="text-2xl font-display text-black tracking-wide">
+                {projects[selectedProject].title}
+              </h2>
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="text-brown hover:text-black transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-8">
+              <div>
+                <span className="text-sm font-medium text-brown bg-cream px-3 py-1 tracking-wide">
+                  {projects[selectedProject].category}
+                </span>
+                <p className="text-brown font-light mt-2">
+                  {projects[selectedProject].subtitle}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">INTRODUCTION</h3>
+                <p className="text-brown leading-relaxed font-light">
+                  {projects[selectedProject].introduction}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">PROBLEM STATEMENT</h3>
+                <p className="text-brown leading-relaxed font-light">
+                  {projects[selectedProject].problem}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">OBJECTIVE</h3>
+                <p className="text-brown leading-relaxed font-light">
+                  {projects[selectedProject].objective}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">METHODOLOGY</h3>
+                <ul className="space-y-2">
+                  {projects[selectedProject].methodology.map((item, index) => (
+                    <li key={index} className="text-brown leading-relaxed font-light flex items-start">
+                      <span className="text-brown mr-3">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">RESULTS</h3>
+                <ul className="space-y-2">
+                  {projects[selectedProject].results.map((item, index) => (
+                    <li key={index} className="text-brown leading-relaxed font-light flex items-start">
+                      <span className="text-brown mr-3">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display text-black mb-3 tracking-wide">CONCLUSION</h3>
+                <p className="text-brown leading-relaxed font-light">
+                  {projects[selectedProject].conclusion}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Skills Section */}
       <section id="skills" className="py-24 bg-cream">
         <div className="max-w-6xl mx-auto px-6">
@@ -366,11 +623,11 @@ function App() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-8 tracking-wide leading-tight break-words">SKILLS</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-8"></div>
             <p className="text-lg text-brown max-w-2xl mx-auto font-light">
-              Clinical research, pharmacovigilance, laboratory, analytical and data expertise
+              Media, IP, commercial law, litigation support, and legal operations expertise
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {skillCategories.map((category, index) => (
               <div key={index} className="text-center">
                 <div className="w-16 h-16 bg-black mx-auto mb-8 flex items-center justify-center">
@@ -422,43 +679,43 @@ function App() {
         </div>
       </section>
 
-      {/* Publications Section */}
+      {/* Papers Published Section */}
+      {papers.length > 0 && (
       <section id="papers" className="py-24 bg-cream">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-6 tracking-wide leading-tight break-words">PUBLICATIONS</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-6 tracking-wide leading-tight break-words">PAPERS PUBLISHED</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-6"></div>
             <p className="text-lg text-brown max-w-2xl mx-auto font-light">
-              Peer-reviewed research, reviews and case reports.
+              Research and publications in AI, machine learning, and technology.
             </p>
           </div>
           <div className="space-y-8">
             {papers.map((paper, index) => (
               <div key={index} className="bg-white p-8 rounded-sm shadow-sm border border-brown/10">
                 <h3 className="text-xl font-display text-black tracking-wide mb-2">{paper.title}</h3>
-                {paper.authors && <p className="text-sm text-brown font-light mb-1">{paper.authors}</p>}
-                <p className="text-brown font-medium mb-2">{paper.publication}</p>
-                {paper.link && (
-                  <a
-                    href={paper.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-brown font-light hover:text-black transition-colors hover:underline inline-flex items-center"
-                  >
-                    View Paper <ExternalLink className="w-4 h-4 ml-2 inline-block" />
-                  </a>
-                )}
+                <p className="text-brown font-medium mb-2">{paper.publication} · {paper.year}</p>
+                <a
+                  href={paper.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brown font-light hover:text-black transition-colors hover:underline inline-flex items-center"
+                >
+                  View Paper <ExternalLink className="w-4 h-4 ml-2 inline-block" />
+                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
+      )}
 
       {/* Certifications Section */}
+      {certifications.length > 0 && (
       <section id="certifications" className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-6 tracking-wide leading-tight break-words">CERTIFICATIONS & CONFERENCES</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-6 tracking-wide leading-tight break-words">CERTIFICATIONS</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-6"></div>
           </div>
           <div className="space-y-8">
@@ -466,12 +723,18 @@ function App() {
               <div key={index} className="bg-cream p-8 rounded-sm shadow-sm border border-brown/10">
                 <h3 className="text-2xl font-display text-black tracking-wide">{cert.title}</h3>
                 <p className="text-brown font-medium">{cert.platform}</p>
+                {cert.description && <p className="text-brown leading-relaxed font-light">{cert.description}</p>}
+                {cert.link && (
+                  <a href={cert.link} target="_blank" rel="noopener noreferrer" className="text-brown leading-relaxed font-light hover:text-black transition-colors hover:underline">
+                    View Certificate <ExternalLink className="w-4 h-4 ml-2 inline-block" />
+                  </a>
+                )}
               </div>
             ))}
           </div>
         </div>
       </section>
-
+      )}
       {/* Contact Section */}
       <section id="contact" className="py-24 bg-black text-white">
         <div className="max-w-6xl mx-auto px-6">
@@ -479,28 +742,24 @@ function App() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display mb-8 tracking-wide leading-tight break-words">CONTACT</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-8"></div>
             <p className="text-xl text-white/80 max-w-3xl mx-auto font-light">
-              Open to roles in clinical research, pharmacovigilance, laboratory and quality science, and medical information across Ireland. Eligible to work in Ireland (Stamp 1G Graduate Permission).
+              Let's discuss legal roles in media and entertainment, intellectual property, or corporate and commercial law.
             </p>
           </div>
 
           <div className="flex flex-col items-center space-y-8 max-w-md mx-auto">
             <div className="flex items-center">
-              <MapPin className="w-6 h-6 text-brown mr-6" />
-              <span className="text-white/80 font-light">Dublin, Ireland</span>
-            </div>
-            <div className="flex items-center">
               <Phone className="w-6 h-6 text-brown mr-6" />
               <a
-                href="tel:+353899545447"
+                href="tel:+447887148741"
                 className="text-white/80 font-light hover:text-white transition-colors"
               >
-                +353 89 954 5447
+                +44 7887 148741
               </a>
             </div>
             <div className="flex items-center">
               <Linkedin className="w-6 h-6 text-brown mr-6" />
               <a
-                href="https://www.linkedin.com/in/sai-charitha-mekala-b92207387/"
+                href="https://www.linkedin.com/in/shambhavishambhavi"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/80 font-light hover:text-white transition-colors"
@@ -511,10 +770,10 @@ function App() {
             <div className="flex items-center">
               <Mail className="w-6 h-6 text-brown mr-6" />
               <a
-                href="mailto:saicharithamekala1713@outlook.com"
-                className="text-white/80 font-light hover:text-white transition-colors break-all"
+                href="mailto:shambhavi.legal11@gmail.com"
+                className="text-white/80 font-light hover:text-white transition-colors"
               >
-                saicharithamekala1713@outlook.com
+                shambhavi.legal11@gmail.com
               </a>
             </div>
           </div>
@@ -525,7 +784,7 @@ function App() {
       <footer className="bg-brown text-white/80 py-8">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <p className="font-light tracking-wide">
-            © 2026 Sai Charitha Mekala.
+            © 2026 Shambhavi · Legal.
           </p>
         </div>
       </footer>
